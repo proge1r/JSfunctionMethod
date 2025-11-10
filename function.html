@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset ="utf-8" />
+    <meta name ="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+// 1. создайте функцию, которая принимает строку и возвращает функцию,
+// при вызове которой получаем рандомный символ из переданной строки.
+// Пример:
+// const radnomChar = f('apple'); 
+// radnomChar() -> 'p' 
+// radnomChar() -> 'l' 
+// radnomChar() -> 'a'
+// radnomChar() -> 'p' 
+
+        function getRandomChar(string)
+        {
+            return function()
+            {
+                let randomIndex = Math.floor(Math.random() * string.length);
+                return string[randomIndex];
+            };
+        }
+        
+        
+// // // // 2. создайте функцию, которая суммирует 2 числа, но вызывать ее нужно как показано ниже
+// // // // Пример:
+// // // sum(0)(1) -> 1
+// // // sum(-1)(3) -> 2
+// // // sum(15)(-3) -> 12
+        function sumNineNumbers(a)
+        {
+            return function(b)
+            {
+                return function (c)
+                {
+                    return function (d)
+                    {
+                        return function (e)
+                        {
+                           return function (f)
+                            {
+                                return function (g)
+                                {
+                                    return function (h)
+                                    {
+                                        return function (j)
+                                        {
+                                            return a + b + c + d + e + f + g + h + j;
+                                        };
+                                    };
+                                };
+                            }; 
+                        };
+                    };
+                };
+            };
+        }
+
+        
+
+        function sum(a)
+        {
+            return function(b) {
+                return a + b;
+            }
+        }
+
+// 3. напишите функцию которая принимает строку и вернет функцию,
+// при вызове которой будет рандомно удаляться символ из переданной строки и показывать ее в текущем виде в сообщении,
+// когда символы закончатся - функция будет выводить - "no text".
+// Если вызвать ее передав параметр - она это допишет в конец текущей строки
+//   Пример:
+//    let cutter = crateCutter("some text");
+//    cutter(); // "sme text"
+//    cutter(); // "sme tet"
+//    cutter("hola"); // "sme tethola"
+//     cutter(); // "sme tethla
+
+        function createCutter(string) {
+            let text = string;
+
+            return function (add){
+                if(add){
+                    text += add;
+                    return text;
+                }
+
+                if (text.length === 0) {
+                    return "no text";
+                }
+
+                let index = Math.floor(Math.random() * text.length);
+                text = text.substring(0, index) + text.substring(index + 1);
+
+                return text;
+
+            }
+        }
+        </script>
+</head>
+
+<body>
+    <script>
+        // exercise 1
+        const randomChar = getRandomChar("apple");
+        console.log(randomChar());
+        console.log(randomChar());
+        console.log(randomChar());
+
+        //exercise 2
+        let a = sumNineNumbers(11)(11)(11)(11)(11)(11)(11)(11)(11);
+        let b = Math.ceil(Math.random());
+        console.log(sum(a)(b)); 
+
+        //exercise 3
+        let someText = "Magic of morning";
+        let cutter = createCutter(someText);
+        for (i = 0; i <= someText.length-2; i++){
+            console.log(cutter());
+        }
+        console.log(cutter("... "));
+        console.log(cutter("Morning is the power"));
+    </script>
+</body>
+</html>
+
+
+
+<!-- 1. создайте функцию, которая принимает строку и возвращает функцию, при вызове которой получаем рандомный символ из переданной строки.
+Пример:
+const radnomChar = f('apple'); 
+radnomChar() -> 'p' 
+radnomChar() -> 'l' 
+radnomChar() -> 'a'
+radnomChar() -> 'p'
+2. создайте функцию, которая суммирует 2 числа, но вызывать ее нужно как показано ниже
+Пример:
+sum(0)(1) -> 1
+sum(-1)(3) -> 2
+sum(15)(-3) -> 12
+3. напишите функцию которая принимает строку и вернет функцию, при вызове которой будет рандомно удаляться символ из переданной строки и показывать ее в текущем виде в сообщении, когда символы закончатся - функция будет выводить - "no text". Если вызвать ее передав параметр - она это допишет в конец текущей строки
+  Пример:
+   let cutter = crateCutter("some text");
+   cutter(); // "sme text"
+   cutter(); // "sme tet"
+   cutter("hola"); // "sme tethola"
+    cutter(); // "sme tethla" -->
